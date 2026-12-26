@@ -5,8 +5,8 @@
     "scenarioYear": "1962",
     "nationTemplate": {
       "file": "TINationTemplate.json",
-      "size": 326546,
-      "sha256": "be79f5994a93eb293d8136f2eb46bb584187ac113f09b8db00c5e197fc1640bf"
+      "size": 328819,
+      "sha256": "befbbcde7b53c189a75115a48b76e9ea3e5565edc8c6bcdab13bc962155d6cd8"
     },
     "localizationLanguages": [
       "kor",
@@ -14,10 +14,10 @@
     ]
   },
   "counts": {
-    "total": 305,
+    "total": 309,
     "withTemplate": 298,
-    "withLocalizedName": 305,
-    "existsAtStart": 185,
+    "withLocalizedName": 306,
+    "existsAtStart": 184,
     "claimIssuers": 284,
     "breakaways": 4
   },
@@ -279,8 +279,8 @@
       ],
       "existsAtStart": false,
       "initialRegionCount": 0,
-      "isClaimIssuer": false,
-      "claimRegionCount": 0,
+      "isClaimIssuer": true,
+      "claimRegionCount": 363,
       "isBreakaway": false,
       "breakawayFrom": "",
       "source": {
@@ -293,7 +293,9 @@
           "TINationTemplate.unionDisplayNameWithArticle.ALN",
           "TINationTemplate.unionAdjective.ALN"
         ],
-        "includedBecause": []
+        "includedBecause": [
+          "claimIssuer"
+        ]
       }
     },
     "ALP": {
@@ -626,10 +628,10 @@
         "Atlantic",
         "대서양"
       ],
-      "existsAtStart": true,
-      "initialRegionCount": 1,
-      "isClaimIssuer": true,
-      "claimRegionCount": 2,
+      "existsAtStart": false,
+      "initialRegionCount": 0,
+      "isClaimIssuer": false,
+      "claimRegionCount": 0,
       "isBreakaway": false,
       "breakawayFrom": "",
       "source": {
@@ -640,9 +642,7 @@
           "TINationTemplate.nationAdjective.ATL"
         ],
         "includedBecause": [
-          "template",
-          "initialRegion",
-          "claimIssuer"
+          "template"
         ]
       }
     },
@@ -1054,7 +1054,7 @@
       "existsAtStart": true,
       "initialRegionCount": 1,
       "isClaimIssuer": true,
-      "claimRegionCount": 16,
+      "claimRegionCount": 17,
       "isBreakaway": false,
       "breakawayFrom": "",
       "source": {
@@ -2531,7 +2531,7 @@
       "existsAtStart": true,
       "initialRegionCount": 2,
       "isClaimIssuer": true,
-      "claimRegionCount": 4,
+      "claimRegionCount": 6,
       "isBreakaway": false,
       "breakawayFrom": "",
       "source": {
@@ -2725,7 +2725,7 @@
       "existsAtStart": true,
       "initialRegionCount": 3,
       "isClaimIssuer": true,
-      "claimRegionCount": 13,
+      "claimRegionCount": 14,
       "isBreakaway": false,
       "breakawayFrom": "",
       "source": {
@@ -2790,7 +2790,7 @@
       "existsAtStart": true,
       "initialRegionCount": 2,
       "isClaimIssuer": true,
-      "claimRegionCount": 28,
+      "claimRegionCount": 26,
       "isBreakaway": false,
       "breakawayFrom": "",
       "source": {
@@ -3755,11 +3755,11 @@
         "kor": "트라방코르"
       },
       "unionDisplayName": {
-        "en": "Travencore Partnership",
+        "en": "Travancore Partnership",
         "kor": "트라방코르 파트너십"
       },
       "unionDisplayNameWithArticle": {
-        "en": "the Travencore Partnership",
+        "en": "the Travancore Partnership",
         "kor": "트라방코르 파트너십"
       },
       "unionAdjective": {
@@ -3773,9 +3773,9 @@
         "트라방코르",
         "Dravida Nadu",
         "드라비다 나두",
-        "Travencore Partnership",
+        "Travancore Partnership",
         "트라방코르 파트너십",
-        "the Travencore Partnership",
+        "the Travancore Partnership",
         "Indian",
         "인도인"
       ],
@@ -3910,6 +3910,42 @@
           "TINationTemplate.displayName.EBK",
           "TINationTemplate.displayNameWithArticle.EBK",
           "TINationTemplate.nationAdjective.EBK"
+        ],
+        "includedBecause": []
+      }
+    },
+    "ECN": {
+      "tag": "ECN",
+      "displayName": {
+        "en": "Huadong"
+      },
+      "baseDisplayName": {},
+      "displayNameWithArticle": {
+        "en": "Huadong"
+      },
+      "nationAdjective": {
+        "en": "Chinese"
+      },
+      "unionDisplayName": {},
+      "unionDisplayNameWithArticle": {},
+      "unionAdjective": {},
+      "aliases": [
+        "ECN",
+        "Huadong",
+        "Chinese"
+      ],
+      "existsAtStart": false,
+      "initialRegionCount": 0,
+      "isClaimIssuer": false,
+      "claimRegionCount": 0,
+      "isBreakaway": false,
+      "breakawayFrom": "",
+      "source": {
+        "template": "",
+        "localizationKeys": [
+          "TINationTemplate.displayName.1962_ECN",
+          "TINationTemplate.displayNameWithArticle.1962_ECN",
+          "TINationTemplate.nationAdjective.1962_ECN"
         ],
         "includedBecause": []
       }
@@ -4429,7 +4465,7 @@
       "existsAtStart": true,
       "initialRegionCount": 2,
       "isClaimIssuer": true,
-      "claimRegionCount": 2,
+      "claimRegionCount": 3,
       "isBreakaway": false,
       "breakawayFrom": "",
       "source": {
@@ -4490,9 +4526,9 @@
         "유럽"
       ],
       "existsAtStart": true,
-      "initialRegionCount": 2,
+      "initialRegionCount": 3,
       "isClaimIssuer": true,
-      "claimRegionCount": 9,
+      "claimRegionCount": 24,
       "isBreakaway": false,
       "breakawayFrom": "",
       "source": {
@@ -4614,6 +4650,43 @@
           "template",
           "claimIssuer"
         ]
+      }
+    },
+    "FNC": {
+      "tag": "FNC",
+      "displayName": {},
+      "baseDisplayName": {},
+      "displayNameWithArticle": {},
+      "nationAdjective": {},
+      "unionDisplayName": {
+        "en": "Federation of New China"
+      },
+      "unionDisplayNameWithArticle": {
+        "en": "the Federation of New China"
+      },
+      "unionAdjective": {
+        "en": "Chinese"
+      },
+      "aliases": [
+        "FNC",
+        "Federation of New China",
+        "the Federation of New China",
+        "Chinese"
+      ],
+      "existsAtStart": false,
+      "initialRegionCount": 0,
+      "isClaimIssuer": false,
+      "claimRegionCount": 0,
+      "isBreakaway": false,
+      "breakawayFrom": "",
+      "source": {
+        "template": "",
+        "localizationKeys": [
+          "TINationTemplate.unionDisplayName.1962_FNC",
+          "TINationTemplate.unionDisplayNameWithArticle.1962_FNC",
+          "TINationTemplate.unionAdjective.1962_FNC"
+        ],
+        "includedBecause": []
       }
     },
     "FNT": {
@@ -4861,7 +4934,7 @@
       "existsAtStart": true,
       "initialRegionCount": 1,
       "isClaimIssuer": true,
-      "claimRegionCount": 25,
+      "claimRegionCount": 26,
       "isBreakaway": false,
       "breakawayFrom": "",
       "source": {
@@ -5290,7 +5363,7 @@
         "양광"
       ],
       "existsAtStart": true,
-      "initialRegionCount": 2,
+      "initialRegionCount": 3,
       "isClaimIssuer": true,
       "claimRegionCount": 5,
       "isBreakaway": false,
@@ -5600,8 +5673,8 @@
         "Hong Kong",
         "홍콩"
       ],
-      "existsAtStart": true,
-      "initialRegionCount": 1,
+      "existsAtStart": false,
+      "initialRegionCount": 0,
       "isClaimIssuer": true,
       "claimRegionCount": 1,
       "isBreakaway": false,
@@ -5615,7 +5688,6 @@
         ],
         "includedBecause": [
           "template",
-          "initialRegion",
           "claimIssuer"
         ]
       }
@@ -5649,10 +5721,10 @@
         "Hunan",
         "후난"
       ],
-      "existsAtStart": false,
-      "initialRegionCount": 0,
+      "existsAtStart": true,
+      "initialRegionCount": 2,
       "isClaimIssuer": true,
-      "claimRegionCount": 2,
+      "claimRegionCount": 3,
       "isBreakaway": false,
       "breakawayFrom": "",
       "source": {
@@ -5664,6 +5736,7 @@
         ],
         "includedBecause": [
           "template",
+          "initialRegion",
           "claimIssuer"
         ]
       }
@@ -5952,8 +6025,8 @@
         "인도네시아",
         "Indonesian"
       ],
-      "existsAtStart": false,
-      "initialRegionCount": 0,
+      "existsAtStart": true,
+      "initialRegionCount": 1,
       "isClaimIssuer": true,
       "claimRegionCount": 27,
       "isBreakaway": false,
@@ -5970,6 +6043,7 @@
         ],
         "includedBecause": [
           "template",
+          "initialRegion",
           "claimIssuer"
         ]
       }
@@ -6188,7 +6262,7 @@
       "existsAtStart": true,
       "initialRegionCount": 6,
       "isClaimIssuer": true,
-      "claimRegionCount": 10,
+      "claimRegionCount": 14,
       "isBreakaway": false,
       "breakawayFrom": "",
       "source": {
@@ -7396,8 +7470,8 @@
         "Korean",
         "한국어"
       ],
-      "existsAtStart": true,
-      "initialRegionCount": 1,
+      "existsAtStart": false,
+      "initialRegionCount": 0,
       "isClaimIssuer": true,
       "claimRegionCount": 2,
       "isBreakaway": false,
@@ -7414,7 +7488,6 @@
         ],
         "includedBecause": [
           "template",
-          "initialRegion",
           "claimIssuer"
         ]
       }
@@ -7612,7 +7685,7 @@
       "existsAtStart": true,
       "initialRegionCount": 1,
       "isClaimIssuer": true,
-      "claimRegionCount": 17,
+      "claimRegionCount": 14,
       "isBreakaway": false,
       "breakawayFrom": "",
       "source": {
@@ -7912,8 +7985,8 @@
         "레바논",
         "Lebanese"
       ],
-      "existsAtStart": true,
-      "initialRegionCount": 1,
+      "existsAtStart": false,
+      "initialRegionCount": 0,
       "isClaimIssuer": true,
       "claimRegionCount": 3,
       "isBreakaway": false,
@@ -7927,7 +8000,6 @@
         ],
         "includedBecause": [
           "template",
-          "initialRegion",
           "claimIssuer"
         ]
       }
@@ -9233,7 +9305,7 @@
       "existsAtStart": true,
       "initialRegionCount": 3,
       "isClaimIssuer": true,
-      "claimRegionCount": 3,
+      "claimRegionCount": 4,
       "isBreakaway": false,
       "breakawayFrom": "",
       "source": {
@@ -10064,7 +10136,7 @@
         "Occitan"
       ],
       "existsAtStart": true,
-      "initialRegionCount": 3,
+      "initialRegionCount": 2,
       "isClaimIssuer": true,
       "claimRegionCount": 3,
       "isBreakaway": false,
@@ -10272,9 +10344,9 @@
         "호수 국가"
       ],
       "existsAtStart": true,
-      "initialRegionCount": 2,
+      "initialRegionCount": 3,
       "isClaimIssuer": true,
-      "claimRegionCount": 11,
+      "claimRegionCount": 12,
       "isBreakaway": false,
       "breakawayFrom": "",
       "source": {
@@ -10753,7 +10825,7 @@
       "existsAtStart": true,
       "initialRegionCount": 1,
       "isClaimIssuer": true,
-      "claimRegionCount": 3,
+      "claimRegionCount": 2,
       "isBreakaway": false,
       "breakawayFrom": "",
       "source": {
@@ -11082,7 +11154,7 @@
         "the People's Republic of Korea"
       ],
       "existsAtStart": true,
-      "initialRegionCount": 1,
+      "initialRegionCount": 2,
       "isClaimIssuer": true,
       "claimRegionCount": 2,
       "isBreakaway": false,
@@ -11137,7 +11209,7 @@
       "existsAtStart": true,
       "initialRegionCount": 4,
       "isClaimIssuer": true,
-      "claimRegionCount": 4,
+      "claimRegionCount": 5,
       "isBreakaway": false,
       "breakawayFrom": "",
       "source": {
@@ -11286,7 +11358,7 @@
         "Quebecois"
       ],
       "existsAtStart": true,
-      "initialRegionCount": 1,
+      "initialRegionCount": 2,
       "isClaimIssuer": true,
       "claimRegionCount": 4,
       "isBreakaway": false,
@@ -11507,7 +11579,7 @@
         "대서양 국가"
       ],
       "existsAtStart": true,
-      "initialRegionCount": 4,
+      "initialRegionCount": 3,
       "isClaimIssuer": true,
       "claimRegionCount": 27,
       "isBreakaway": false,
@@ -12202,7 +12274,7 @@
       "existsAtStart": true,
       "initialRegionCount": 4,
       "isClaimIssuer": true,
-      "claimRegionCount": 9,
+      "claimRegionCount": 11,
       "isBreakaway": false,
       "breakawayFrom": "",
       "source": {
@@ -13403,7 +13475,7 @@
       "existsAtStart": true,
       "initialRegionCount": 2,
       "isClaimIssuer": true,
-      "claimRegionCount": 3,
+      "claimRegionCount": 2,
       "isBreakaway": false,
       "breakawayFrom": "",
       "source": {
@@ -13751,8 +13823,8 @@
         "시리아",
         "Syrian"
       ],
-      "existsAtStart": false,
-      "initialRegionCount": 0,
+      "existsAtStart": true,
+      "initialRegionCount": 1,
       "isClaimIssuer": true,
       "claimRegionCount": 2,
       "isBreakaway": false,
@@ -13766,6 +13838,7 @@
         ],
         "includedBecause": [
           "template",
+          "initialRegion",
           "claimIssuer"
         ]
       }
@@ -14826,6 +14899,43 @@
         ]
       }
     },
+    "UPC": {
+      "tag": "UPC",
+      "displayName": {},
+      "baseDisplayName": {},
+      "displayNameWithArticle": {},
+      "nationAdjective": {},
+      "unionDisplayName": {
+        "en": "United Provinces of China"
+      },
+      "unionDisplayNameWithArticle": {
+        "en": "the United Provinces of China"
+      },
+      "unionAdjective": {
+        "en": "Chinese"
+      },
+      "aliases": [
+        "UPC",
+        "United Provinces of China",
+        "the United Provinces of China",
+        "Chinese"
+      ],
+      "existsAtStart": false,
+      "initialRegionCount": 0,
+      "isClaimIssuer": false,
+      "claimRegionCount": 0,
+      "isBreakaway": false,
+      "breakawayFrom": "",
+      "source": {
+        "template": "",
+        "localizationKeys": [
+          "TINationTemplate.unionDisplayName.1962_UPC",
+          "TINationTemplate.unionDisplayNameWithArticle.1962_UPC",
+          "TINationTemplate.unionAdjective.1962_UPC"
+        ],
+        "includedBecause": []
+      }
+    },
     "UPG": {
       "tag": "UPG",
       "displayName": {
@@ -15120,7 +15230,7 @@
       "existsAtStart": true,
       "initialRegionCount": 2,
       "isClaimIssuer": true,
-      "claimRegionCount": 4,
+      "claimRegionCount": 7,
       "isBreakaway": false,
       "breakawayFrom": "",
       "source": {
@@ -15412,9 +15522,9 @@
         "Westralian"
       ],
       "existsAtStart": true,
-      "initialRegionCount": 2,
+      "initialRegionCount": 1,
       "isClaimIssuer": true,
-      "claimRegionCount": 5,
+      "claimRegionCount": 10,
       "isBreakaway": false,
       "breakawayFrom": "",
       "source": {
@@ -15480,6 +15590,43 @@
         ]
       }
     },
+    "WTO": {
+      "tag": "WTO",
+      "displayName": {},
+      "baseDisplayName": {},
+      "displayNameWithArticle": {},
+      "nationAdjective": {},
+      "unionDisplayName": {
+        "en": "West European Treaty Organization"
+      },
+      "unionDisplayNameWithArticle": {
+        "en": "the West European Treaty Organization"
+      },
+      "unionAdjective": {
+        "en": "W.E.T.O."
+      },
+      "aliases": [
+        "WTO",
+        "West European Treaty Organization",
+        "the West European Treaty Organization",
+        "W.E.T.O."
+      ],
+      "existsAtStart": false,
+      "initialRegionCount": 0,
+      "isClaimIssuer": false,
+      "claimRegionCount": 0,
+      "isBreakaway": false,
+      "breakawayFrom": "",
+      "source": {
+        "template": "",
+        "localizationKeys": [
+          "TINationTemplate.unionDisplayName.1962_WTO",
+          "TINationTemplate.unionDisplayNameWithArticle.1962_WTO",
+          "TINationTemplate.unionAdjective.1962_WTO"
+        ],
+        "includedBecause": []
+      }
+    },
     "WUR": {
       "tag": "WUR",
       "displayName": {
@@ -15512,7 +15659,7 @@
       "existsAtStart": true,
       "initialRegionCount": 3,
       "isClaimIssuer": true,
-      "claimRegionCount": 8,
+      "claimRegionCount": 11,
       "isBreakaway": false,
       "breakawayFrom": "",
       "source": {
@@ -15709,9 +15856,9 @@
         "윈구이"
       ],
       "existsAtStart": true,
-      "initialRegionCount": 4,
+      "initialRegionCount": 2,
       "isClaimIssuer": true,
-      "claimRegionCount": 5,
+      "claimRegionCount": 10,
       "isBreakaway": false,
       "breakawayFrom": "",
       "source": {

@@ -5,8 +5,8 @@
     "scenarioYear": "2003",
     "nationTemplate": {
       "file": "TINationTemplate.json",
-      "size": 279446,
-      "sha256": "a5ec6eeb5e65cec8630b54f7427bbc51d4f7b899ca0a0c2483d0f731eb4443c6"
+      "size": 279455,
+      "sha256": "ed737304f2ae5c488263b432b723cc17b98167cf8e035be6d709c623dc588f51"
     },
     "localizationLanguages": [
       "kor",
@@ -17,7 +17,7 @@
     "total": 301,
     "withTemplate": 295,
     "withLocalizedName": 301,
-    "existsAtStart": 171,
+    "existsAtStart": 170,
     "claimIssuers": 295,
     "breakaways": 3
   },
@@ -12815,8 +12815,8 @@
         "Somaliland",
         "소말릴란드"
       ],
-      "existsAtStart": true,
-      "initialRegionCount": 1,
+      "existsAtStart": false,
+      "initialRegionCount": 0,
       "isClaimIssuer": true,
       "claimRegionCount": 1,
       "isBreakaway": false,
@@ -12830,7 +12830,6 @@
         ],
         "includedBecause": [
           "template",
-          "initialRegion",
           "claimIssuer"
         ]
       }
@@ -12866,7 +12865,7 @@
         "Somali"
       ],
       "existsAtStart": true,
-      "initialRegionCount": 1,
+      "initialRegionCount": 2,
       "isClaimIssuer": true,
       "claimRegionCount": 3,
       "isBreakaway": false,

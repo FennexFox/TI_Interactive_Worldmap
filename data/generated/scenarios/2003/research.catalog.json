@@ -4,13 +4,13 @@
     "templateRoot": "TerraInvicta_Data/StreamingAssets/Templates",
     "techTemplate": {
       "file": "TITechTemplate.json",
-      "size": 56392,
-      "sha256": "f949e0df6cf0ebb70eb52dfbf54484dc3be08805384592aaa87a15f05d580f87"
+      "size": 58801,
+      "sha256": "5fa2ea71119e792646156f1fb398f49b033239703f8dff31a0d6037d286801c5"
     },
     "projectTemplate": {
       "file": "TIProjectTemplate.json",
-      "size": 477332,
-      "sha256": "e9df7079640145bd4e98f6a1693e58aefc8f88f0e24f65c9429859fb46d2b99f"
+      "size": 496468,
+      "sha256": "04e7316b57bb055cda8132eff3750e8ef351df33976bbf2096c7e93e848c27f6"
     },
     "localizationLanguages": [
       "kor",
@@ -38,7 +38,7 @@
       "SpaceScience": 145,
       "Xenology": 102
     },
-    "edges": 1806,
+    "edges": 1807,
     "unknownPrerequisites": 0,
     "claimGrantingProjects": 57
   },
@@ -1047,9 +1047,16 @@
       "category": "InformationScience",
       "researchCost": 1500,
       "requirements": {
-        "all": []
+        "all": [
+          {
+            "node": "BS_ExascaleComputing",
+            "kind": "tech"
+          }
+        ]
       },
-      "prerequisiteNodes": [],
+      "prerequisiteNodes": [
+        "BS_ExascaleComputing"
+      ],
       "effects": [],
       "flags": {
         "endGameTech": false
@@ -1064,18 +1071,11 @@
         "kor": "첨단 인공신경망"
       },
       "category": "InformationScience",
-      "researchCost": 4000,
+      "researchCost": 5000,
       "requirements": {
-        "all": [
-          {
-            "node": "PhotonicComputing",
-            "kind": "tech"
-          }
-        ]
+        "all": []
       },
-      "prerequisiteNodes": [
-        "PhotonicComputing"
-      ],
+      "prerequisiteNodes": [],
       "effects": [],
       "flags": {
         "endGameTech": false
@@ -1608,13 +1608,18 @@
           {
             "node": "ArrivalPsychology",
             "kind": "tech"
+          },
+          {
+            "node": "SpaceMedicine",
+            "kind": "tech"
           }
         ]
       },
       "prerequisiteNodes": [
         "ArrivalPsychology",
         "InSituResourceUtilization",
-        "SpaceAgriculture"
+        "SpaceAgriculture",
+        "SpaceMedicine"
       ],
       "effects": [],
       "flags": {
@@ -4465,36 +4470,6 @@
       }
     },
     {
-      "dataName": "MissiontoJupiter",
-      "kind": "tech",
-      "friendlyName": "Mission to Jupiter",
-      "displayName": {
-        "en": "Mission to Jupiter",
-        "kor": "목성으로의 임무"
-      },
-      "category": "SpaceScience",
-      "researchCost": 10000,
-      "requirements": {
-        "all": [
-          {
-            "node": "MissiontotheAsteroids",
-            "kind": "tech"
-          }
-        ]
-      },
-      "prerequisiteNodes": [
-        "MissiontotheAsteroids"
-      ],
-      "effects": [
-        "Effect_ExploreJupiter",
-        "Effect_SpaceMineFreebies6",
-        "Effect_TechProbeSpeed"
-      ],
-      "flags": {
-        "endGameTech": false
-      }
-    },
-    {
       "dataName": "BS_DemocratizationofSpace",
       "kind": "tech",
       "friendlyName": "Democratization of Space",
@@ -4515,6 +4490,36 @@
         "Effect_BS_MCRepair",
         "Effect_BS_SpaceScienceBonusA",
         "Effect_BS_MilitaryScienceBonusA"
+      ],
+      "flags": {
+        "endGameTech": false
+      }
+    },
+    {
+      "dataName": "MissiontoJupiter",
+      "kind": "tech",
+      "friendlyName": "Mission to Jupiter",
+      "displayName": {
+        "en": "Mission to Jupiter",
+        "kor": "목성으로의 임무"
+      },
+      "category": "SpaceScience",
+      "researchCost": 15000,
+      "requirements": {
+        "all": [
+          {
+            "node": "MissiontotheAsteroids",
+            "kind": "tech"
+          }
+        ]
+      },
+      "prerequisiteNodes": [
+        "MissiontotheAsteroids"
+      ],
+      "effects": [
+        "Effect_ExploreJupiter",
+        "Effect_SpaceMineFreebies6",
+        "Effect_TechProbeSpeed"
       ],
       "flags": {
         "endGameTech": false
@@ -7292,11 +7297,11 @@
             "kind": "tech"
           },
           {
-            "node": "Project_ElectrostaticConfinementFusionReactorII",
+            "node": "Project_Exotics",
             "kind": "project"
           },
           {
-            "node": "Project_Exotics",
+            "node": "Project_ElectrostaticConfinementFusionReactorII",
             "kind": "project"
           }
         ]
@@ -7790,11 +7795,11 @@
             "kind": "tech"
           },
           {
-            "node": "Project_FusionTokamakIV",
+            "node": "Project_Exotics",
             "kind": "project"
           },
           {
-            "node": "Project_Exotics",
+            "node": "Project_FusionTokamakIV",
             "kind": "project"
           }
         ]
@@ -7832,11 +7837,11 @@
             "kind": "tech"
           },
           {
-            "node": "Project_InertialConfinementFusionReactorIV",
+            "node": "Project_Exotics",
             "kind": "project"
           },
           {
-            "node": "Project_Exotics",
+            "node": "Project_InertialConfinementFusionReactorIV",
             "kind": "project"
           }
         ]
@@ -8307,12 +8312,12 @@
             "kind": "project"
           },
           {
-            "node": "Diamondoids",
-            "kind": "tech"
-          },
-          {
             "node": "Project_Exotics",
             "kind": "project"
+          },
+          {
+            "node": "Diamondoids",
+            "kind": "tech"
           }
         ]
       },
@@ -8467,7 +8472,7 @@
       },
       "prerequisiteNodes": [],
       "effects": [
-        "Effect_BS_CPMaintenanceBonus5"
+        "Effect_BS_CPMaintenanceBonus10"
       ],
       "summary": {
         "en": "We look for near term solutions to our most pressing issues.",
@@ -9737,7 +9742,7 @@
         "Project_BS_SafeguardtheLandIII"
       ],
       "effects": [
-        "Effect_ControlPointMaintenanceBonus40"
+        "Effect_BS_CPMaintenanceBonus60"
       ],
       "summary": {
         "en": "We build secure faction communications networks to extend our reach.",
@@ -14589,12 +14594,12 @@
             "kind": "tech"
           },
           {
-            "node": "Diamondoids",
-            "kind": "tech"
-          },
-          {
             "node": "Project_Exotics",
             "kind": "project"
+          },
+          {
+            "node": "Diamondoids",
+            "kind": "tech"
           }
         ]
       },
@@ -18338,12 +18343,12 @@
             "kind": "project"
           },
           {
-            "node": "Ultracapacitors",
-            "kind": "tech"
-          },
-          {
             "node": "Project_Exotics",
             "kind": "project"
+          },
+          {
+            "node": "Ultracapacitors",
+            "kind": "tech"
           }
         ]
       },
@@ -18843,12 +18848,12 @@
             "kind": "project"
           },
           {
-            "node": "Coilguns",
-            "kind": "tech"
-          },
-          {
             "node": "Project_Exotics",
             "kind": "project"
+          },
+          {
+            "node": "Coilguns",
+            "kind": "tech"
           }
         ]
       },
@@ -18885,12 +18890,12 @@
             "kind": "project"
           },
           {
-            "node": "Coilguns",
-            "kind": "tech"
-          },
-          {
             "node": "Project_Exotics",
             "kind": "project"
+          },
+          {
+            "node": "Coilguns",
+            "kind": "tech"
           }
         ]
       },
@@ -19213,12 +19218,12 @@
             "kind": "tech"
           },
           {
-            "node": "PhasedArrayLasers",
-            "kind": "tech"
-          },
-          {
             "node": "Project_Exotics",
             "kind": "project"
+          },
+          {
+            "node": "PhasedArrayLasers",
+            "kind": "tech"
           }
         ]
       },
@@ -19255,12 +19260,12 @@
             "kind": "tech"
           },
           {
-            "node": "PhasedArrayLasers",
-            "kind": "tech"
-          },
-          {
             "node": "Project_Exotics",
             "kind": "project"
+          },
+          {
+            "node": "PhasedArrayLasers",
+            "kind": "tech"
           }
         ]
       },
@@ -19334,12 +19339,12 @@
             "kind": "project"
           },
           {
-            "node": "Ultracapacitors",
-            "kind": "tech"
-          },
-          {
             "node": "Project_Exotics",
             "kind": "project"
+          },
+          {
+            "node": "Ultracapacitors",
+            "kind": "tech"
           }
         ]
       },
@@ -19637,11 +19642,11 @@
             "kind": "tech"
           },
           {
-            "node": "Project_AcheronNuclearTorpedoBay",
+            "node": "Project_Exotics",
             "kind": "project"
           },
           {
-            "node": "Project_Exotics",
+            "node": "Project_AcheronNuclearTorpedoBay",
             "kind": "project"
           }
         ]
@@ -22839,7 +22844,7 @@
         "Project_UnidadColombia"
       ],
       "effects": [
-        "Effect_BS_CPMaintenanceBonus15",
+        "Effect_BS_CPMaintenanceBonus20",
         "Effect_BS_BilateralCooldownA",
         "Effect_BS_CorruptionReductionA",
         "Effect_GovernmentPriority10"
@@ -23083,7 +23088,7 @@
         "Project_UnitedTurkestan"
       ],
       "effects": [
-        "Effect_BS_CPMaintenanceBonus15",
+        "Effect_BS_CPMaintenanceBonus20",
         "Effect_BS_BilateralCooldownA",
         "Effect_BS_BuildArmyPriorityBonus10",
         "Effect_OppressionPriority10"
@@ -23469,11 +23474,11 @@
         "Project_BS_UnityThroughStrength"
       ],
       "effects": [
-        "Effect_BS_CPMaintenanceBonus15",
+        "Effect_BS_CPMaintenanceBonus40",
         "Effect_BS_DefendInterestsA",
         "Effect_StabilizeAttack",
         "Effect_CPResearch10",
-        "Effect_EconomyPriorityGlobalBonus10",
+        "Effect_BS_EconomyPriorityBonus10",
         "Effect_IncreaseMaxAvailableOrgs5"
       ],
       "summary": {
@@ -23977,7 +23982,7 @@
         "Project_BS_SecuringOurInterests"
       ],
       "effects": [
-        "Effect_ControlPointMaintenanceBonus40"
+        "Effect_BS_CPMaintenanceBonus80"
       ],
       "summary": {
         "en": "We build our capacity to coordinate our efforts between nations.",
@@ -32735,12 +32740,12 @@
             ]
           },
           {
-            "node": "WeAreNotAlone",
-            "kind": "tech"
-          },
-          {
             "node": "Project_TheirSignatures",
             "kind": "project"
+          },
+          {
+            "node": "WeAreNotAlone",
+            "kind": "tech"
           }
         ]
       },
@@ -32895,7 +32900,7 @@
       ],
       "effects": [
         "Effect_SubmitTransferTerritoryToAliens",
-        "Effect_BS_CPMaintenanceBonus80",
+        "Effect_BS_CPMaintenanceBonus20",
         "Effect_BS_AllRecruitsSecurity5",
         "Effect_BS_AllCouncilorsSecurity5",
         "Effect_BS_AugmentationMoneyCostReduction"
@@ -32987,9 +32992,7 @@
       "prerequisiteNodes": [
         "Project_BS_TheirMethods_Submit"
       ],
-      "effects": [
-        "Effect_ControlPointMaintenanceBonus40"
-      ],
+      "effects": [],
       "summary": {
         "en": "We seek the truth of truths for our movement: how to achieve true greatness while in the service of the aliens.",
         "kor": "우리는 우리들의 활동을 위하여 진실 속의 진실을 추구합니다. 외계인을 위해 봉사하면서도 진정한 위대함을 달성하는 것입니다."
@@ -34884,55 +34887,6 @@
       }
     },
     {
-      "dataName": "Project_TheOneTruePath",
-      "kind": "project",
-      "friendlyName": "The One True Path",
-      "displayName": {
-        "en": "The One True Path",
-        "kor": "유일한 진실의 길"
-      },
-      "category": "Xenology",
-      "researchCost": 10000,
-      "requirements": {
-        "all": [
-          {
-            "node": "Project_SubmitVictory",
-            "kind": "project"
-          },
-          {
-            "node": "Project_TheAlienNation",
-            "kind": "project"
-          },
-          {
-            "node": "Project_TheirDemands",
-            "kind": "project"
-          },
-          {
-            "factionAny": [
-              "SubmitCouncil"
-            ]
-          }
-        ]
-      },
-      "prerequisiteNodes": [
-        "Project_SubmitVictory",
-        "Project_TheAlienNation",
-        "Project_TheirDemands"
-      ],
-      "effects": [
-        "Effect_ControlPointMaintenanceBonus160"
-      ],
-      "summary": {
-        "en": "To prevent our total subjugation and strive toward a harmonious future, we seek to achieve a degree of compromise with the Hydra.",
-        "kor": "완전한 정복을 막고 조화로운 미래를 위해 나아가기 해 우리는 히드라와 어느 정도 타협을 추구합니다."
-      },
-      "flags": {
-        "oneTimeGlobally": false,
-        "repeatable": false,
-        "disable": false
-      }
-    },
-    {
       "dataName": "Project_TheirTechnology",
       "kind": "project",
       "friendlyName": "Their Technology",
@@ -35082,11 +35036,11 @@
             ]
           },
           {
-            "node": "Project_XenoscienceResearchCenter",
+            "node": "Project_Exotics",
             "kind": "project"
           },
           {
-            "node": "Project_Exotics",
+            "node": "Project_XenoscienceResearchCenter",
             "kind": "project"
           },
           {
@@ -35310,6 +35264,55 @@
       "summary": {
         "en": "Security agencies develop procedures to monitor each other in case one is infiltrated by pherocytes.",
         "kor": "보안 기관은 하나가 페로사이트에 침투당했을 때, 서로를 모니터링하는 절차를 개발합니다."
+      },
+      "flags": {
+        "oneTimeGlobally": false,
+        "repeatable": false,
+        "disable": false
+      }
+    },
+    {
+      "dataName": "Project_TheOneTruePath",
+      "kind": "project",
+      "friendlyName": "The One True Path",
+      "displayName": {
+        "en": "The One True Path",
+        "kor": "유일한 진실의 길"
+      },
+      "category": "Xenology",
+      "researchCost": 15000,
+      "requirements": {
+        "all": [
+          {
+            "node": "Project_SubmitVictory",
+            "kind": "project"
+          },
+          {
+            "node": "Project_TheAlienNation",
+            "kind": "project"
+          },
+          {
+            "node": "Project_TheirDemands",
+            "kind": "project"
+          },
+          {
+            "factionAny": [
+              "SubmitCouncil"
+            ]
+          }
+        ]
+      },
+      "prerequisiteNodes": [
+        "Project_SubmitVictory",
+        "Project_TheAlienNation",
+        "Project_TheirDemands"
+      ],
+      "effects": [
+        "Effect_BS_CPMaintenanceBonus80"
+      ],
+      "summary": {
+        "en": "To prevent our total subjugation and strive toward a harmonious future, we seek to achieve a degree of compromise with the Hydra.",
+        "kor": "완전한 정복을 막고 조화로운 미래를 위해 나아가기 해 우리는 히드라와 어느 정도 타협을 추구합니다."
       },
       "flags": {
         "oneTimeGlobally": false,
@@ -37239,8 +37242,8 @@
     "InSituResourceUtilization": 141,
     "MissiontoMars": 142,
     "DeepSystemSkywatch": 143,
-    "MissiontoJupiter": 144,
-    "BS_DemocratizationofSpace": 145,
+    "BS_DemocratizationofSpace": 144,
+    "MissiontoJupiter": 145,
     "MissiontotheInnerPlanets": 146,
     "MissiontoSaturn": 147,
     "NuclearFusioninSpace": 148,
@@ -37949,15 +37952,15 @@
     "Project_Reverse-EngineeredAlienSmallArms": 851,
     "Project_SalamanderInterrogation": 852,
     "Project_StrategicDeception": 853,
-    "Project_TheOneTruePath": 854,
-    "Project_TheirTechnology": 855,
-    "Project_TheirWarships": 856,
-    "Project_XenofaunaHarmony": 857,
-    "Project_XenoscienceInstitute": 858,
-    "Project_AlienRedTeaming": 859,
-    "Project_BS_Exotics_Submit": 860,
-    "Project_Maskirovka": 861,
-    "Project_SecurityAccountabilityChaining": 862,
+    "Project_TheirTechnology": 854,
+    "Project_TheirWarships": 855,
+    "Project_XenofaunaHarmony": 856,
+    "Project_XenoscienceInstitute": 857,
+    "Project_AlienRedTeaming": 858,
+    "Project_BS_Exotics_Submit": 859,
+    "Project_Maskirovka": 860,
+    "Project_SecurityAccountabilityChaining": 861,
+    "Project_TheOneTruePath": 862,
     "Project_TheirRobotics": 863,
     "Project_XenologicalCulls": 864,
     "Project_ANewHome": 865,
@@ -39252,6 +39255,10 @@
     {
       "from": "BS_ExascaleComputing",
       "to": "Biotechnology"
+    },
+    {
+      "from": "BS_ExascaleComputing",
+      "to": "PhotonicComputing"
     },
     {
       "from": "BS_ExascaleComputing",
@@ -40988,10 +40995,6 @@
     {
       "from": "PhotonicComputing",
       "to": "AdvancedAtomicManipulation"
-    },
-    {
-      "from": "PhotonicComputing",
-      "to": "AdvancedNeuralNetworks"
     },
     {
       "from": "PhotonicComputing",
@@ -44487,6 +44490,10 @@
     },
     {
       "from": "SpaceMedicine",
+      "to": "ExtendedSpaceSurvival"
+    },
+    {
+      "from": "SpaceMedicine",
       "to": "Project_AstronautFitnessRegimen"
     },
     {
@@ -45606,6 +45613,7 @@
     "BS_ExascaleComputing": [
       "AdvancedCarbonManipulation",
       "Biotechnology",
+      "PhotonicComputing",
       "PrinciplesofSpaceWarfare",
       "Project_BS_ResearchRepairProjectB"
     ],
@@ -46182,7 +46190,6 @@
     ],
     "PhotonicComputing": [
       "AdvancedAtomicManipulation",
-      "AdvancedNeuralNetworks",
       "PredictiveGenetics",
       "Project_CivilianPhotonicComputing",
       "Project_GlobalListeningNetwork",
@@ -47730,6 +47737,7 @@
       "Project_SpaceTrafficControl"
     ],
     "SpaceMedicine": [
+      "ExtendedSpaceSurvival",
       "Project_AstronautFitnessRegimen",
       "Project_OrbitalHospital"
     ],

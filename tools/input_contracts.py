@@ -111,6 +111,30 @@ def load_template_rows(path: Path, *, required: bool = True) -> list[dict[str, A
     return validate_template_rows(load_required_json(path), path)
 
 
+def load_game_template_rows(path: Path) -> tuple[list[dict[str, Any]], list[str]]:
+    """Load raw game rows, resolving repeated identifiers as the game does.
+
+    The game's TemplateManager keeps the first row when a dataName is repeated with
+    the same scenario tags. Repeats with different tags are scenario-dependent and
+    remain an error. Returns the validated rows and the identifiers that repeated.
+    """
+    rows = load_required_json(path, expected_type=list)
+    first_by_name: dict[str, dict[str, Any]] = {}
+    repeated: list[str] = []
+    kept: list[Any] = []
+    for row in rows:
+        name = row.get("dataName") if isinstance(row, dict) else None
+        if isinstance(name, str):
+            first = first_by_name.setdefault(name, row)
+            if first is not row and set(first.get("scenarioTags") or []) == set(
+                row.get("scenarioTags") or []
+            ):
+                repeated.append(name)
+                continue
+        kept.append(row)
+    return validate_template_rows(kept, path), repeated
+
+
 def validate_alias_map(value: Any, path: Path) -> dict[str, str]:
     if not isinstance(value, dict):
         raise _error(path, "$", f"expected object, got {type(value).__name__}")

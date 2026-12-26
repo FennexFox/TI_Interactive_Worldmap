@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from input_contracts import (  # noqa: E402
     InputContractError,
     load_alias_map,
+    load_game_template_rows,
     load_required_json,
     load_template_rows,
     validate_override_map,
@@ -70,6 +71,25 @@ class PythonContractTests(unittest.TestCase):
                 load_template_rows(path)
             self.assertIn("$[1].dataName", str(caught.exception))
             self.assertIn("row 1", str(caught.exception))
+
+    def test_game_template_rows_keep_first_repeat_like_the_game(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "templates.json"
+            path.write_text(
+                '[{"dataName":"One","hostileClaim":true},{"dataName":"Two"},'
+                '{"dataName":"One","projectUnlockName":"Project_X"}]',
+                encoding="utf-8",
+            )
+            rows, repeated = load_game_template_rows(path)
+            self.assertEqual(rows, [{"dataName": "One", "hostileClaim": True}, {"dataName": "Two"}])
+            self.assertEqual(repeated, ["One"])
+
+            path.write_text(
+                '[{"dataName":"One"},{"dataName":"One","scenarioTags":["Other"]}]',
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(InputContractError, "duplicate identifier"):
+                load_game_template_rows(path)
 
     def test_aliases_and_overrides_fail_fast(self):
         with tempfile.TemporaryDirectory() as temporary:
