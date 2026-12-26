@@ -10,7 +10,9 @@ import base64
 import gzip
 import io
 import json
+import re
 import shutil
+import zlib
 from pathlib import Path
 from typing import Any
 
@@ -129,9 +131,8 @@ def assemble_runtime_bundle(inputs: dict[str, dict[str, Any]]) -> dict[str, Any]
     }
 
 
-def encode_runtime_bundle(packed: dict[str, Any], *, chunk_size: int = 12_000) -> str:
-    payload = json.dumps(packed, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
-    encoded = base64.b64encode(deterministic_gzip(payload, compresslevel=9)).decode("ascii")
+def render_data_js(compressed: bytes, *, chunk_size: int = 12_000) -> str:
+    encoded = base64.b64encode(compressed).decode("ascii")
     chunks = [encoded[index : index + chunk_size] for index in range(0, len(encoded), chunk_size)]
     return DATA_BUNDLE_SPDX_HEADER + """
 async function decodeGzipBase64(base64Text) {
@@ -151,6 +152,27 @@ window.TI_DATA_PROMISE = (async () => {
   return JSON.parse(await decodeGzipBase64(compressed));
 })();
 """.lstrip()
+
+
+def reusable_data_js(existing: str, payload: bytes) -> bool:
+    """Return whether an existing bundle already encodes payload in the current format.
+
+    Compressed bytes depend on the zlib implementation bundled with Python, so equal
+    data can produce different files. Comparing the content keeps rebuilds stable.
+    """
+    encoded = "".join(re.findall(r'^"([A-Za-z0-9+/=]+)"[],]', existing, re.MULTILINE))
+    try:
+        compressed = base64.b64decode(encoded, validate=True)
+        return gzip.decompress(compressed) == payload and render_data_js(compressed) == existing
+    except (ValueError, OSError, EOFError, zlib.error):
+        return False
+
+
+def encode_runtime_bundle(packed: dict[str, Any], *, existing: str = "") -> str:
+    payload = json.dumps(packed, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    if reusable_data_js(existing, payload):
+        return existing
+    return render_data_js(deterministic_gzip(payload, compresslevel=9))
 
 
 def write_pages_outputs(root: Path, inputs: dict[str, dict[str, Any]], data_js: str) -> None:
@@ -177,7 +199,9 @@ def write_pages_outputs(root: Path, inputs: dict[str, dict[str, Any]], data_js: 
 def build_pages(root: Path = ROOT) -> None:
     inputs = load_pages_inputs(root)
     packed = assemble_runtime_bundle(inputs)
-    write_pages_outputs(root, inputs, encode_runtime_bundle(packed))
+    data_js = root / "docs/assets/data.generated.js"
+    existing = data_js.read_text(encoding="utf-8", errors="replace") if data_js.is_file() else ""
+    write_pages_outputs(root, inputs, encode_runtime_bundle(packed, existing=existing))
     print("Wrote docs/index.html and generated assets")
 
 

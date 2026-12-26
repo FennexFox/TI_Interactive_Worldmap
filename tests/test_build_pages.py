@@ -26,6 +26,27 @@ class BuildPagesTests(unittest.TestCase):
         self.assertEqual(first[4:8], b"\x00\x00\x00\x00")
         self.assertEqual(gzip.decompress(first), payload)
 
+    def test_runtime_bundle_reuses_equal_data_from_another_compressor(self):
+        packed = {"scenario": "2026"}
+        payload = b'{"scenario":"2026"}'
+        other = build_pages.render_data_js(
+            build_pages.deterministic_gzip(payload, compresslevel=0)
+        )
+        fresh = build_pages.encode_runtime_bundle(packed)
+
+        self.assertNotEqual(other, fresh)
+        self.assertEqual(build_pages.encode_runtime_bundle(packed, existing=other), other)
+        for unusable in (
+            build_pages.render_data_js(build_pages.deterministic_gzip(b'{"scenario":"2022"}')),
+            other + "// edited\n",
+            other.replace('"H4sI', '"AAAA'),
+            "not a bundle\n",
+        ):
+            with self.subTest(existing=unusable[-40:]):
+                self.assertEqual(
+                    build_pages.encode_runtime_bundle(packed, existing=unusable), fresh
+                )
+
     def test_sync_static_assets_copies_nested_modules_and_removes_stale_modules(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
