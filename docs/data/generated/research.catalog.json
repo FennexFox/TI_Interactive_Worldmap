@@ -9,8 +9,8 @@
     },
     "projectTemplate": {
       "file": "TIProjectTemplate.json",
-      "size": 445389,
-      "sha256": "65c4af0411555b0babe86001f1cf5d0e83999b831d6d72e7319702c2c03542d7"
+      "size": 445360,
+      "sha256": "48b02ce1b072e2adaf2ec7bb1209331dab8271c307348950c1cbd9a14c0704b4"
     },
     "localizationLanguages": [
       "kor",
@@ -21151,9 +21151,6 @@
           {
             "node": "ArrivalInternationalRelations",
             "kind": "tech"
-          },
-          {
-            "nation": "TZA"
           }
         ]
       },

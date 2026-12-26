@@ -11,7 +11,7 @@ import shutil
 from pathlib import Path
 
 from catalog_utils import read_localization_file
-from input_contracts import load_template_rows
+from input_contracts import load_game_template_rows, load_template_rows
 from scenario_config import validate_scenario
 
 
@@ -49,10 +49,13 @@ def merge_template_file(base_path: Path, overlay_path: Path, output_path: Path) 
         str(row["dataName"]): row
         for row in load_template_rows(base_path)
     }
-    rows.update({
-        str(row["dataName"]): row
-        for row in load_template_rows(overlay_path)
-    })
+    overlay_rows, repeated = load_game_template_rows(overlay_path)
+    if repeated:
+        print(
+            f"Warning: {overlay_path} repeats {len(repeated)} dataName(s); "
+            f"keeping the first row as the game does: {', '.join(repeated)}"
+        )
+    rows.update({str(row["dataName"]): row for row in overlay_rows})
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(
         json.dumps([rows[name] for name in sorted(rows)], ensure_ascii=False, indent=2) + "\n",
